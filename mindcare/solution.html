@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>AI Support</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div class="screen solution">
+
+  <img class="bg-img one"
+    src="https://img.freepik.com/free-vector/human-robot-handshake-concept-illustration_114360-2287.jpg">
+  <img class="bg-img two"
+    src="https://img.freepik.com/free-vector/positive-thinking-concept-illustration_114360-2054.jpg">
+
+  <div class="box wide">
+    <h1>Your AI is here for you</h1>
+    <p id="msg"></p>
+    <button onclick="speak()">🔊 Hear AI Voice</button>
+  </div>
+
+</div>
+
+<script>
+const mood = localStorage.getItem("mood") || "";
+let msg =
+  mood.includes("sad") ? "You are not alone. I'm here with you." :
+  mood.includes("stress") ? "Take a breath. You are stronger than this moment." :
+  "You are doing great. Keep believing in yourself.";
+
+document.getElementById("msg").innerText = msg;
+
+function speak(){
+  speechSynthesis.speak(new SpeechSynthesisUtterance(msg));
+}
+</script>
+
+</body>
+</html>
+
+
+
+

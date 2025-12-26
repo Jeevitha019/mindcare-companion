@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Your Mood</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div class="screen mood">
+
+  <img class="bg-img one"
+    src="https://img.freepik.com/free-vector/stress-concept-illustration_114360-1969.jpg">
+  <img class="bg-img two"
+    src="https://img.freepik.com/free-vector/mental-health-concept-illustration_114360-2031.jpg">
+
+  <div class="box wide">
+    <h1>How are you feeling today?</h1>
+    <p>Talking to AI helps reduce stress and feel supported</p>
+
+    <input id="mood" placeholder="Type your mood (sad, happy, stressed)">
+    <br>
+
+    <button onclick="voice()">🎤 Voice Input</button>
+    <button onclick="next()">Continue</button>
+  </div>
+
+</div>
+
+<script>
+function voice(){
+  const r = new webkitSpeechRecognition();
+  r.lang="en-US";
+  r.onresult=e=>mood.value=e.results[0][0].transcript;
+  r.start();
+}
+function next(){
+  localStorage.setItem("mood", mood.value);
+  location.href="solution.html";
+}
+</script>
+
+</body>
+</html>
+
+
